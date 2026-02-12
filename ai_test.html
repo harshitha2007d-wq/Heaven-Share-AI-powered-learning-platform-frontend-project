@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HeavenShare AI Test</title>
+</head>
+<body style="background:black;color:white;font-family:Arial;padding:30px;">
+
+    <h2>HeavenShare AI Test</h2>
+
+    <input id="msg" placeholder="Type something"
+        style="padding:10px;width:300px;">
+    <br><br>
+
+    <button onclick="send()">Send</button>
+
+    <p id="reply" style="margin-top:20px;color:#00fff7;"></p>
+
+    <script>
+        async function send() {
+            const text = document.getElementById("msg").value;
+
+            const res = await fetch("http://127.0.0.1:5000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await res.json();
+            document.getElementById("reply").innerText = data.reply;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HeavenShare AI Experiments</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="JS/aiexperiments.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #000428, #004e92);
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .experiment {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #00e5ff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #00bcd4;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 10px;
+            min-height: 120px;
+        }
+    </style>
+</head>
+<body>
+
+<header>🧠 HeavenShare AI Experiments</header>
+
+<div class="container">
+
+    <div class="experiment">
+        <h3>Experiment 1: AI Question Answering</h3>
+        <button onclick="aiQuestion()">Run Experiment</button>
+    </div>
+
+    <div class="experiment">
+        <h3>Experiment 2: AI Concept Explanation</h3>
+        <button onclick="aiExplain()">Run Experiment</button>
+    </div>
+
+    <div class="experiment">
+        <h3>Experiment 3: AI Career Guidance</h3>
+        <button onclick="aiCareer()">Run Experiment</button>
+    </div>
+
+    <div class="experiment">
+        <h3>Experiment 4: AI Motivation System</h3>
+        <button onclick="aiMotivation()">Run Experiment</button>
+    </div>
+
+    <div id="output">
+        AI experiment output will appear here...
+    </div>
+
+</div>
+
+</body>
+</html>

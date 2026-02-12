@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HeavenShare AutoClass</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="JS/autoclass.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background: #00e676;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00c853;
+        }
+
+        #lessonBox {
+            margin-top: 20px;
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 120px;
+        }
+    </style>
+</head>
+<body>
+
+<header>📚 HeavenShare AutoClass</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>AI Auto Teaching System</h3>
+
+        <select id="classLevel">
+            <option value="">Select Level</option>
+            <option value="School">School</option>
+            <option value="PUC">PUC</option>
+            <option value="Engineering">Engineering</option>
+        </select>
+
+        <select id="subject">
+            <option value="">Select Subject</option>
+            <option value="Maths">Maths</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Computer Science">Computer Science</option>
+        </select>
+
+        <button onclick="startClass()">Start AutoClass</button>
+
+        <div id="lessonBox">
+            AI teacher explanation will appear here...
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programming Virtual Lab</title>
+
+<style>
+body {
+  background:#0d1117;
+  color:white;
+  font-family: Consolas, monospace;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  margin-top: 20px;
+}
+
+h1 {
+  text-align:center;
+  color:#58a6ff;
+}
+
+select, button {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  border:none;
+  margin: 5px;
+}
+
+select {
+  background:#161b22;
+  color:white;
+}
+
+button {
+  background:#238636;
+  color:white;
+  cursor:pointer;
+}
+
+.editor {
+  background:#161b22;
+  padding:15px;
+  border-radius:10px;
+  min-height:200px;
+  white-space:pre;
+  outline:none;
+  color:#e6edf3;
+}
+
+.keyword { color:#ff7b72; }
+.string { color:#a5d6ff; }
+.function { color:#d2a8ff; }
+.comment { color:#8b949e; }
+
+.output {
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  background:black;
+  min-height:100px;
+}
+
+.success { color:#3fb950; }
+.error { color:#ff7b72; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>💻 Programming Virtual Lab (Jupyter Style)</h1>
+
+<select id="language">
+  <option>Python</option>
+  <option>C</option>
+  <option>Java</option>
+  <option>JavaScript</option>
+</select>
+
+<button onclick="runCode()">▶ Run</button>
+
+<div id="editor" class="editor" contenteditable="true">
+print("Hello World")
+</div>
+
+<div id="output" class="output">Output will appear here...</div>
+</div>
+
+<script>
+function highlight(code) {
+  return code
+    .replace(/(#.*)/g, '<span class="comment">$1</span>')
+    .replace(/("(.*?)")/g, '<span class="string">$1</span>')
+    .replace(/\b(print|System.out.println|console.log|int|float|return)\b/g,
+             '<span class="keyword">$1</span>');
+}
+
+document.getElementById("editor").addEventListener("input", function () {
+  const text = this.innerText;
+  this.innerHTML = highlight(text);
+  placeCursorAtEnd(this);
+});
+
+function placeCursorAtEnd(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  range.collapse(false);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function runCode() {
+  const code = document.getElementById("editor").innerText.trim();
+  const lang = document.getElementById("language").value;
+  const output = document.getElementById("output");
+
+  // PYTHON
+  if (lang === "Python") {
+    if (code.includes("print") && code.includes("Hello")) {
+      output.innerHTML = "<div class='success'>Hello World</div>";
+    } 
+    else if (code.includes("pritn")) {
+      output.innerHTML =
+      "<div class='error'>NameError: name 'pritn' is not defined</div>";
+    }
+    else if (code.includes("=") && !code.includes("print")) {
+      output.innerHTML =
+      "<div class='error'>SyntaxError: invalid syntax</div>";
+    }
+    else {
+      output.innerHTML =
+      "<div class='error'>AttributeError: invalid operation</div>";
+    }
+  }
+
+  // C
+  if (lang === "C") {
+    if (code.includes("printf")) {
+      output.innerHTML = "<div class='success'>Hello World</div>";
+    } else {
+      output.innerHTML =
+      "<div class='error'>Compilation Error: missing printf()</div>";
+    }
+  }
+
+  // JAVA
+  if (lang === "Java") {
+    if (code.includes("System.out.println")) {
+      output.innerHTML = "<div class='success'>Hello World</div>";
+    } else {
+      output.innerHTML =
+      "<div class='error'>Runtime Error: main method not found</div>";
+    }
+  }
+
+  // JAVASCRIPT
+  if (lang === "JavaScript") {
+    if (code.includes("console.log")) {
+      output.innerHTML = "<div class='success'>Hello World</div>";
+    } else {
+      output.innerHTML =
+      "<div class='error'>ReferenceError: console is not defined</div>";
+    }
+  }
+}
+</script>
+
+</body>
+</html>

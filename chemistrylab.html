@@ -1,0 +1,142 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chemistry Virtual Lab</title>
+  <style>
+    body {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      margin-top: 40px;
+      padding: 20px;
+      border-radius: 15px;
+      background-color: #121212;
+      box-shadow: 0 0 15px #00fff7;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00fff7;
+    }
+
+    textarea {
+      width: 100%;
+      height: 90px;
+      background-color: #000;
+      color: #00ff00;
+      font-size: 16px;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #00fff7;
+      font-family: monospace;
+    }
+
+    button {
+      display: block;
+      margin: 15px auto;
+      padding: 10px 25px;
+      font-size: 16px;
+      border-radius: 15px;
+      border: none;
+      background-color: #00fff7;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      min-height: 60px;
+      background-color: #000;
+      border-radius: 10px;
+      border: 1px solid #00fff7;
+      font-family: monospace;
+      font-size: 16px;
+    }
+
+    .product {
+      color: yellow;
+    }
+
+    .reactant {
+      color: cyan;
+    }
+
+    .error {
+      color: lightgreen;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🧪 Chemistry Virtual Lab</h1>
+
+  <p>Enter a reactant OR a product:</p>
+
+  <textarea id="inputBox" placeholder="Example:
+H2 + O2
+or
+2H2 + O2 → 2H2O"></textarea>
+
+  <button onclick="runReaction()">Run Reaction</button>
+
+  <div id="outputBox" class="output">
+    Output will appear here...
+  </div>
+</div>
+
+<script>
+  // Reactant → Product
+  const reactions = {
+    "h2+o2": "2H2 + O2 → 2H2O",
+    "na+cl2": "2Na + Cl2 → 2NaCl",
+    "c+o2": "C + O2 → CO2",
+    "fe+o2": "4Fe + 3O2 → 2Fe2O3",
+    "hcl+naoh": "HCl + NaOH → NaCl + H2O"
+  };
+
+  // Product → Reactant (reverse)
+  const reverseReactions = {
+    "2h2+o2→2h2o": "H2 + O2",
+    "2na+cl2→2nacl": "Na + Cl2",
+    "c+o2→co2": "C + O2",
+    "4fe+3o2→2fe2o3": "Fe + O2",
+    "hcl+naoh→nacl+h2o": "HCl + NaOH"
+  };
+
+  function cleanInput(text) {
+    return text.toLowerCase().replace(/\s+/g, "");
+  }
+
+  function runReaction() {
+    const input = cleanInput(document.getElementById("inputBox").value);
+    const outputBox = document.getElementById("outputBox");
+
+    if (reactions[input]) {
+      outputBox.innerHTML =
+        "<span class='product'>✅ Product: " + reactions[input] + "</span>";
+      return;
+    }
+
+    if (reverseReactions[input]) {
+      outputBox.innerHTML =
+        "<span class='reactant'>🔄 Reactant: " + reverseReactions[input] + "</span>";
+      return;
+    }
+
+    outputBox.innerHTML =
+      "<span class='error'>⚠ Reaction not found</span>";
+  }
+</script>
+
+</body>
+</html>

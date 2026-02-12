@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Physics Lab – HeavenShare</title>
+<style>
+body { background:#111; color:white; font-family:Arial,sans-serif; padding:20px; }
+h1 { color:#0ff; text-align:center; }
+input, button { padding:10px; margin-top:10px; border-radius:10px; border:none; }
+#output { margin-top:15px; padding:10px; border-radius:10px; background:#000; border:1px solid #0ff; min-height:50px; }
+</style>
+</head>
+<body>
+<h1>⚡ Physics Lab – HeavenShare</h1>
+<label>Voltage (V): <input type="number" id="voltage" value="10"></label><br>
+<label>Resistance (R): <input type="number" id="resistance" value="5"></label><br>
+<button onclick="calculateCurrent()">Calculate Current</button>
+<div id="output">Current will appear here...</div>
+
+<script>
+function calculateCurrent(){
+    const V = parseFloat(document.getElementById('voltage').value);
+    const R = parseFloat(document.getElementById('resistance').value);
+    const I = V / R;
+    document.getElementById('output').innerHTML = `Current (I) = <span style="color:yellow">${I.toFixed(2)} A</span>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HeavenShare | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="CSS/dashboard.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1>☁ HeavenShare</h1>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<section class="welcome">
+    <h2 id="username">Welcome</h2>
+    <p>Your AI-Powered Learning Universe</p>
+</section>
+
+<section class="cards">
+
+    <div class="card" onclick="go('autoclass.html')">
+        <h3>🤖 AutoClass</h3>
+        <p>AI generated classes</p>
+    </div>
+
+    <div class="card" onclick="go('studymaterial.html')">
+        <h3>📚 Study Material</h3>
+        <p>PDFs, Notes, Smart Content</p>
+    </div>
+
+    <div class="card" onclick="go('ailab.html')">
+        <h3>🧠 AI Lab</h3>
+        <p>Hands-on AI experiments</p>
+    </div>
+
+    <div class="card" onclick="go('programminglab.html')">
+        <h3>💻 Programming Lab</h3>
+        <p>Code & debug</p>
+    </div>
+
+    <div class="card" onclick="go('physicslab.html')">
+        <h3>⚛ Physics Lab</h3>
+        <p>Virtual simulations</p>
+    </div>
+
+    <div class="card" onclick="go('chemistrylab.html')">
+        <h3>🧪 Chemistry Lab</h3>
+        <p>Virtual experiments</p>
+    </div>
+
+    <div class="card" onclick="go('arvr.html')">
+        <h3>🕶 AR / VR</h3>
+        <p>Immersive learning</p>
+    </div>
+
+    <div class="card" onclick="go('tlre.html')">
+        <h3>📊 TLRE</h3>
+        <p>Track Learning & Results</p>
+    </div>
+
+</section>
+
+<script src="JS/dashboard.js"></script>
+</body>
+</html>

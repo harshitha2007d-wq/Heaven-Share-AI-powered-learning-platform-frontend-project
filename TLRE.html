@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeavenShare TLRE</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="JS/tlre.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0b0c1e;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #1f1f3d;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .tlre-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        input, select {
+            width: 300px;
+        }
+
+        button {
+            background-color: #1f4068;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #162447;
+        }
+
+        #resource-output {
+            margin-top: 20px;
+            width: 80%;
+            max-width: 800px;
+            text-align: left;
+            background-color: #162447;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>HeavenShare TLRE</header>
+
+    <div class="tlre-container">
+        <h3>Get Learning Resources</h3>
+        <input type="text" id="topic-input" placeholder="Enter topic or chapter">
+        <select id="subject-select">
+            <option value="">Select Subject</option>
+            <option value="Maths">Maths</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Biology">Biology</option>
+            <option value="Language">Language</option>
+        </select>
+        <button onclick="getResources()">Get Resources</button>
+
+        <div id="resource-output">
+            <em>Resources will appear here...</em>
+        </div>
+    </div>
+</body>
+</html>
